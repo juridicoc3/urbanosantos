@@ -858,14 +858,16 @@
   @media (max-width:640px){.apr-b.txt span{display:none}.apr-cap{display:none}.apr-ctl{gap:6px}}
   /* tela cheia própria (funciona também dentro do Google Apps Script) */
   html.apr-lock,html.apr-lock body{overflow:hidden!important}
-  .apr.fsx{position:fixed;inset:0;z-index:2147483000;background:#0b0b0b;padding:12px 2vw;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0}
-  .apr.fsx .apr-bar,.apr.fsx .apr-ctl,.apr.fsx .apr-stage{width:min(100%,calc((100vh - 92px) * 16 / 9));width:min(100%,calc((100dvh - 92px) * 16 / 9))}
-  .apr.fsx .apr-stage{max-height:none;aspect-ratio:16/9;height:auto;box-shadow:none}
-  .apr.fsx .apr-bar{background:rgba(255,255,255,.15)}
+  .apr.fsx{position:fixed;inset:0;z-index:2147483000;background:#0b0b0b;padding:0;margin:0;display:block}
+  .apr.fsx .apr-stage{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  .apr.fsx .apr-bar{position:absolute;top:0;left:0;right:0;height:3px;margin:0;border-radius:0;z-index:6;background:rgba(255,255,255,.12)}
+  .apr.fsx .apr-ctl{position:absolute;left:50%;bottom:18px;transform:translate(-50%,8px);z-index:6;width:auto;margin:0;padding:6px 8px;gap:8px;border-radius:999px;background:rgba(18,18,18,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+  .apr.fsx.ui .apr-ctl{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+  .apr.fsx.ui{cursor:default}.apr.fsx:not(.ui){cursor:none}
   .apr.fsx .apr-cnt,.apr.fsx .apr-cnt b{color:#ddd}
   .apr.fsx .apr-b{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)}
   .apr.fsx .apr-b.pri{background:linear-gradient(180deg,#e31b23,#b5121b)}
-  @media (max-width:760px) and (orientation:portrait){.apr.fsx .apr-stage{aspect-ratio:auto;height:calc(100dvh - 96px);width:100%}.apr.fsx .apr-bar,.apr.fsx .apr-ctl{width:100%}}
+  @media (max-width:760px){.apr.fsx .apr-ctl{bottom:calc(10px + env(safe-area-inset-bottom));max-width:calc(100% - 20px)}.apr.fsx .apr-cap{display:none}}
   @media (prefers-reduced-motion:reduce){.sl,.sl .an,.sl.on .an,.sl>.tov,.dy,.dots i,.hb .br,.vb .cl i,.stb i,.stk i{animation:none!important;transition:none!important;opacity:1;transform:none}.sl.on .hb .br,.sl.on .stb i,.sl.on .stk i{width:var(--w)}.sl.on .vb .cl i{height:var(--h)}.sl.dark::after,.sl.rt::after,.o-rt::after{animation:none}}
 
   .ad.adhz.eq{grid-template-columns:minmax(0,1fr) clamp(18px,2.2cqw,32px) minmax(0,1fr)}
@@ -1084,8 +1086,6 @@ document.addEventListener('keydown',function k(){sai();document.removeEventListe
       <div class="apr-ctl">
         <button class="apr-b" id="aprPrev" aria-label="Slide anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 6-6 6 6 6"/></svg></button>
         <div class="apr-cnt"><b id="aprN">1</b><span> / </span><span id="aprT"></span><span class="apr-cap" id="aprCap"></span></div>
-        <button class="apr-b txt" id="aprIdx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Índice</span></button>
-        <button class="apr-b txt" id="aprPlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Reproduzir</span></button>
         <button class="apr-b txt" id="aprFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Tela cheia</span></button>
         <button class="apr-b pri" id="aprNext" aria-label="Próximo slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
@@ -1692,24 +1692,21 @@ simIPTU(); simITBI(); simTaxa();
   }
   function play(on){
     clearInterval(timer); timer = null;
-    el('aprPlay').classList.toggle('on', on);
-    el('aprPlay').querySelector('span').textContent = on ? 'Pausar' : 'Reproduzir';
-    el('aprPlay').querySelector('svg').innerHTML = on ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
-    if (on) timer = setInterval(() => { if (cur >= S.length - 1) play(false); else ir(cur + 1); }, 11000);
   }
   function tela(on){
     const a = el('apr');
-    a.classList.toggle('fsx', on); document.documentElement.classList.toggle('apr-lock', on);
+    a.classList.toggle('fsx', on); document.documentElement.classList.toggle('apr-lock', on); a.classList.toggle('ui', on); clearTimeout(uiT); if (on) uiT = setTimeout(() => a.classList.remove('ui'), 2600);
     el('aprFs').querySelector('span').textContent = on ? 'Sair da tela cheia' : 'Tela cheia';
     el('aprFs').querySelector('svg').innerHTML = on ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';
     if (on) { try { const d = document.documentElement, p = d.requestFullscreen ? d.requestFullscreen() : d.webkitRequestFullscreen ? d.webkitRequestFullscreen() : null; if (p && p.catch) p.catch(() => {}); } catch (e) {} a.focus(); }
     else if (document.fullscreenElement) { try { document.exitFullscreen().catch(() => {}); } catch (e) {} }
   }
+  let uiT = null;
+  const mostrarUi = () => { const a = el('apr'); if (!a.classList.contains('fsx')) return; a.classList.add('ui'); clearTimeout(uiT); uiT = setTimeout(() => a.classList.remove('ui'), 2600); };
+  ['mousemove', 'touchstart', 'keydown'].forEach(ev => el('apr').addEventListener(ev, mostrarUi, {passive:true}));
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && el('apr').classList.contains('fsx')) tela(false); });
   el('aprPrev').onclick = () => { play(false); ir(cur - 1); };
   el('aprNext').onclick = () => { play(false); ir(cur + 1); };
-  el('aprIdx').onclick = () => { play(false); ir(IDX); };
-  el('aprPlay').onclick = () => play(!timer);
   el('aprFs').onclick = () => tela(!el('apr').classList.contains('fsx'));
   stage.addEventListener('click', e => {
     const g = e.target.closest('[data-go]'); if (g) { play(false); ir(+g.dataset.go); return; }
