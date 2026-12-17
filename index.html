@@ -883,6 +883,18 @@
   .fim ul{margin:1cqw 0 0;padding-left:1.2em;font-size:clamp(12px,1.4cqw,19px);line-height:1.55}
   .fim ul li{margin:.3em 0}
   .fim ul li::marker{color:#e31b23}
+  .sl.res h3.t{font-size:clamp(26px,4.2cqw,64px)}
+  .sl.res .fim ul{font-size:clamp(14px,2.05cqw,34px);line-height:1.5;margin-top:2cqw}
+  .sl.res .fim ul li{margin:.75em 0;padding-left:.2em}
+  .sl.res .rod{font-size:clamp(11px,1.15cqw,17px)}
+  .sl.ori h3.t.orgt{font-size:clamp(30px,5.6cqw,90px)}
+  .sl.ori .stk{height:clamp(18px,3cqw,46px);margin:.6cqw 0 1.8cqw}
+  .sl.ori .orgs{gap:1.4cqw}
+  .sl.ori .orgs .og{padding:1.5cqw;gap:.7cqw;border-radius:1.5cqw}
+  .sl.ori .orgs .og .n{font-size:clamp(28px,4.6cqw,74px)}
+  .sl.ori .orgs .og .l{font-size:clamp(12px,1.45cqw,23px);margin-bottom:.2cqw}
+  .sl.ori .orgs .og button{font-size:clamp(11.5px,1.38cqw,22px);padding:.5em .75em}
+  .sl.ori .nota{font-size:clamp(11.5px,1.32cqw,21px);margin-top:1.6cqw}
   /* controles */
   .apr-ctl{display:flex;align-items:center;gap:8px;margin-top:12px}
   .apr-b{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(17,17,17,.12);background:rgba(255,255,255,.8);border-radius:999px;height:42px;min-width:42px;justify-content:center;padding:0 12px;cursor:pointer;font-weight:700;font-size:13.5px;color:#16212e}
@@ -1564,7 +1576,7 @@ simIPTU(); simITBI(); simTaxa();
         <div class="an" style="--i:6"><b data-n="${M.length}">0</b><span>de modernização de impostos e taxas</span></div></div></div>
       ${logo ? `<div class="an" style="--i:2"><div class="logo"><img src="${logo}" alt="Prefeitura de Urbano Santos"></div></div>` : ''}</div>`});
   /* 2. resumo */
-  add({cap:'Resumo', cls:'dark', html:`<div class="ey an" style="--i:0">Resumo</div><h3 class="t an" style="--i:1">O que o PL 2026 incorpora</h3>
+  add({cap:'Resumo', cls:'dark res', html:`<div class="ey an" style="--i:0">Resumo</div><h3 class="t an" style="--i:1">O que o PL 2026 incorpora</h3>
     <div class="vis fim"><ul>
       <li class="an" style="--i:2"><b>Reforma Tributária e LC 236/2026 (${nO('rt') + nO('lc236')} alterações):</b> CIP com monitoramento de logradouros (EC 132/2023); prazos em dias úteis, defesa sem garantia, mediação e arbitragem, conformidade, domicílio eletrônico, precedentes e teto de multas (LC 236/2026).</li>
       <li class="an" style="--i:4"><b>EC 116/2022:</b> imunidade do IPTU para o templo locado ou cedido.</li>
@@ -1572,7 +1584,7 @@ simIPTU(); simITBI(); simTaxa();
     <div class="rod an" style="--i:7"><span>C3 Consultoria Tributária</span><span>Urbano Santos/MA</span></div>`});
 
   /* 3. origens (índice) */
-  const IDX = add({cap:'Origens', cls:'lt', idx:true});
+  const IDX = add({cap:'Origens', cls:'lt ori', idx:true});
   /* antes e depois */
   const setaD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>';
   const setaR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
